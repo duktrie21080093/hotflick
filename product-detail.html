@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết sản phẩm</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .detail-container {
+            display: flex;
+            gap: 40px;
+            padding: 40px 5%;
+            margin-top: 80px;
+            background: white;
+            border-radius: 20px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            flex-wrap: wrap;
+        }
+        .detail-img { flex: 1; min-width: 300px; }
+        .detail-img img { width: 100%; border-radius: 15px; background: #f8f9fa; }
+        .detail-info { flex: 1; min-width: 300px; }
+        .detail-info h1 { font-size: 2.5rem; margin-bottom: 10px; }
+        .detail-price { font-size: 2rem; color: var(--primary-color); font-weight: bold; margin: 20px 0; display: block; }
+        .back-btn { display: inline-block; margin-bottom: 20px; color: #555; text-decoration: none; }
+        .back-btn:hover { color: var(--primary-color); }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo" onclick="window.location.href='index.html'" style="cursor: pointer;">HotKick <span class="highlight">Fit</span></div>
+        <div class="cart-icon" onclick="window.location.href='index.html'">
+            <i class="fas fa-shopping-bag"></i>
+            <span id="cart-count">0</span>
+        </div>
+    </nav>
+
+    <div class="detail-container">
+        <div class="detail-img">
+            <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Quay lại mua sắm</a>
+            <img id="detail-img" src="" alt="">
+        </div>
+        <div class="detail-info">s
+            <h1 id="detail-name">Tên giày</h1>
+            <p id="detail-brand" style="font-weight: bold; color: #777;">Thương hiệu</p>
+            <span id="detail-price">0 VNĐ</span>
+            <p id="detail-desc" style="line-height: 1.6; margin-bottom: 30px;">Mô tả sản phẩm...</p>
+            <span id="detail-price">0 VNĐ</span>
+            <div class="size-container">
+                <span class="size-label">Chọn Size:</span>
+                <div class="size-options" id="size-list">
+                    </div>
+            </div>
+            <p id="detail-desc" style="line-height: 1.6; margin-bottom: 30px;">Mô tả sản phẩm...</p>
+            <div style="display: flex; gap: 15px;">
+                <button id="detail-add-btn" class="cta-btn" style="padding: 15px 40px; font-size: 1.1rem;">
+                    THÊM VÀO GIỎ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

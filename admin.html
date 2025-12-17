@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HotKick Fit - Admin CMS</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
+            HotKick <span class="highlight">Admin</span>
+        </div>
+        <ul class="nav-links">
+            <li onclick="window.location.href='index.html'">Về Trang Chủ</li>
+        </ul>
+    </nav>
+
+    <section id="admin" class="active-section" style="margin-top: 80px;">
+        <h2>🛒 Quản Lý Sản Phẩm & Trend</h2>
+        
+        <div class="admin-panel" style="background:white; padding:20px; border-radius:10px; margin-bottom:20px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+            <h3>Thêm sản phẩm mới</h3>
+            <form id="add-product-form" style="display: grid; gap: 15px; grid-template-columns: 1fr 1fr;">
+                <input type="text" id="p-name" placeholder="Tên sản phẩm" required style="grid-column: span 2;">
+                <input type="text" id="p-brand" placeholder="Thương hiệu (Nike, Adidas...)" required>
+                <input type="number" id="p-price" placeholder="Giá (VNĐ)" required>
+                <input type="text" id="p-image" placeholder="Link ảnh URL" required style="grid-column: span 2;">
+                <select id="p-purpose" style="padding:10px">
+                    <option value="Chạy bộ">Chạy bộ</option>
+                    <option value="Lifestyle">Lifestyle</option>
+                    <option value="Gym">Gym</option>
+                </select>
+                <input type="number" id="p-trend" placeholder="Điểm Trend (1-100)" required>
+                <button type="submit" class="cta-btn" style="grid-column: span 2;">Thêm sản phẩm</button>
+            </form>
+        </div>
+
+       <h3>Danh sách sản phẩm (Chỉnh sửa điểm Trend trực tiếp)</h3>
+
+        <div class="filter-bar" style="justify-content: flex-start; padding: 0; margin-bottom: 20px;">
+            <select id="admin-filter-brand" onchange="renderAdminList()" style="margin-right: 10px;">
+                <option value="all">Tất cả thương hiệu</option>
+                <option value="Nike">Nike</option>
+                <option value="Adidas">Adidas</option>
+                <option value="Puma">Puma</option>
+                <option value="New Balance">New Balance</option>
+                <option value="Asics">Asics</option>
+                <option value="Other">Khác</option>
+            </select>
+            
+            <select id="admin-filter-purpose" onchange="renderAdminList()">
+                <option value="all">Tất cả mục đích</option>
+                <option value="Chạy bộ">Chạy bộ</option>
+                <option value="Lifestyle">Lifestyle</option>
+                <option value="Gym">Gym</option>
+            </select>
+        </div>
+        <div id="admin-product-list">
+            </div>
+    </section>
+    <script src="script.js"></script>
+</body>
+</html>

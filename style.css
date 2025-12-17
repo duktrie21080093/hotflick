@@ -1,0 +1,225 @@
+/* Reset & Variables */
+:root {
+    --primary-color: #ff4757; /* Màu cam đỏ trẻ trung */
+    --dark-bg: #1e272e;
+    --light-bg: #f1f2f6;
+    --text-color: #2f3542;
+    --white: #ffffff;
+    --card-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--light-bg);
+    color: var(--text-color);
+    padding-top: 70px; /* Space for fixed navbar */
+}
+
+/* Utilities */
+.highlight { color: var(--primary-color); }
+.hidden-section { display: none; }
+.active-section { display: block; animation: fadeIn 0.5s; }
+.cta-btn, .checkout-btn {
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 10px 20px;
+    margin: 15px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s;
+}
+.cta-btn:hover { transform: scale(1.05); }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5%;
+    height: 70px;
+    background-color: var(--white);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.logo { font-size: 1.5rem; font-weight: 800; letter-spacing: 1px; }
+.nav-links { list-style: none; display: flex; gap: 30px; }
+.nav-links li { cursor: pointer; font-weight: 500; transition: color 0.3s; }
+.nav-links li:hover { color: var(--primary-color); }
+.cart-icon { position: relative; cursor: pointer; font-size: 1.2rem; }
+#cart-count {
+    position: absolute; top: -8px; right: -8px;
+    background: var(--primary-color); color: white;
+    font-size: 0.7rem; padding: 2px 6px; border-radius: 50%;
+}
+.burger { display: none; cursor: pointer; }
+.burger div { width: 25px; height: 3px; background-color: var(--text-color); margin: 5px; }
+
+/* Hero Section */
+.hero {
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(135deg, #ffffff 0%, #f1f2f6 100%);
+}
+.hero h1 { font-size: 3rem; margin-bottom: 15px; }
+
+/* Product Grid */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    padding: 40px 5%;
+}
+
+.product-card {
+    background: var(--white);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.3s;
+    position: relative;
+}
+.product-card:hover { transform: translateY(-5px); }
+.product-card img { width: 100%; height: 200px; object-fit: contain; padding: 20px; background: #f8f9fa; }
+.card-info { padding: 15px; }
+.trend-badge {
+    position: absolute; top: 10px; left: 10px;
+    background: #ffa502; color: white; padding: 5px 10px;
+    border-radius: 15px; font-size: 0.8rem; font-weight: bold;
+}
+.price { font-size: 1.1rem; font-weight: bold; color: var(--primary-color); display: block; margin-top: 10px;}
+
+/* Filter Bar */
+.filter-bar {
+    display: flex; gap: 15px; padding: 20px 5%;
+    justify-content: center; flex-wrap: wrap;
+}
+select { padding: 10px; border-radius: 5px; border: 1px solid #ddd; }
+
+/* Quiz Styles */
+.quiz-container { max-width: 600px; margin: 50px auto; text-align: center; background: white; padding: 40px; border-radius: 15px; box-shadow: var(--card-shadow); }
+.quiz-option {
+    display: block; width: 100%; padding: 15px; margin: 10px 0;
+    background: #f1f2f6; border: none; border-radius: 8px; cursor: pointer; text-align: left;
+}
+.quiz-option:hover { background: #e2e3e7; }
+
+/* Cart & Admin */
+#cart, #admin { padding: 40px 5%; max-width: 1000px; margin: 0 auto; }
+.cart-item, .admin-item {
+    display: flex; justify-content: space-between; align-items: center;
+    background: white; padding: 15px; margin-bottom: 10px; border-radius: 8px;
+}
+#add-product-form { display: grid; gap: 10px; max-width: 500px; margin-bottom: 30px; }
+#add-product-form input, #add-product-form select { padding: 10px; }
+
+/* Modal */
+.modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); }
+.modal-content {
+    background-color: white; margin: 15% auto; padding: 20px;
+    border-radius: 10px; width: 90%; max-width: 400px; position: relative;
+}
+.close { float: right; font-size: 28px; cursor: pointer; }
+#checkout-form input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px; }
+
+/* Notification */
+.notification {
+    visibility: hidden; min-width: 250px; background-color: #2ed573; color: white;
+    text-align: center; border-radius: 5px; padding: 16px; position: fixed;
+    z-index: 1000; left: 50%; bottom: 30px; transform: translateX(-50%);
+}
+.notification.show { visibility: visible; animation: fadein 0.5s, fadeout 0.5s 2.5s; }
+
+/* Mobile Responsive */
+/* Mobile Responsive & Menu Animation */
+@media screen and (max-width: 768px) {
+    body {
+        overflow-x: hidden; /* Tránh thanh cuộn ngang khi menu trượt ra */
+    }
+
+    .nav-links {
+        position: absolute;
+        right: 0px;
+        height: 92vh; /* Chiều cao bằng màn hình trừ đi navbar */
+        top: 70px;
+        background-color: var(--white);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 60%; /* Menu chiếm 60% màn hình */
+        transform: translateX(100%); /* Mặc định ẩn sang bên phải */
+        transition: transform 0.3s ease-in-out;
+        box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+        padding-top: 50px;
+        z-index: 999;
+    }
+    
+    /* Class này sẽ được JS thêm vào để hiện menu */
+    .nav-links.nav-active {
+        transform: translateX(0%);
+    }
+
+    .nav-links li {
+        opacity: 1;
+        padding: 20px 0;
+        font-size: 1.2rem;
+        width: 100%;
+        text-align: center;
+    }
+
+    .burger {
+        display: block;
+        cursor: pointer;
+    }
+    
+    /* Hiệu ứng Burger biến thành dấu X */
+    .toggle .line1 { transform: rotate(-45deg) translate(-5px, 6px); }
+    .toggle .line2 { opacity: 0; }
+    .toggle .line3 { transform: rotate(45deg) translate(-5px, -6px); }
+}
+/* --- Size Selector Styles --- */
+.size-container {
+    margin: 20px 0;
+}
+.size-label {
+    font-weight: bold;
+    margin-bottom: 10px;
+    display: block;
+}
+.size-options {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.size-btn {
+    width: 40px;
+    height: 40px;
+    border: 1px solid #ddd;
+    background: white;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 500;
+}
+.size-btn:hover {
+    border-color: var(--primary-color);
+}
+/* Class này sẽ được JS thêm vào khi người dùng chọn */
+.size-btn.active {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}

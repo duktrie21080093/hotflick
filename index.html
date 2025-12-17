@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HotKick Fit - Sneaker Trends</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo" onclick="showSection('home')" style="cursor: pointer;">
+        HotKick <span class="highlight">Fit</span>
+        </div>
+        <ul class="nav-links">
+            <li onclick="showSection('home')">Trang chủ</li>
+            <li onclick="showSection('products')">Sản phẩm</li>
+            <li onclick="showSection('quiz')">Tìm Style</li>
+            <li><a href="admin.html" style="text-decoration: none; color: inherit;">Admin CMS</a></li>
+        </ul>
+        <div class="cart-icon" onclick="showSection('cart')">
+            <i class="fas fa-shopping-bag"></i>
+            <span id="cart-count">0</span>
+        </div>
+        <div class="burger">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+    </nav>
+
+    <section id="home" class="active-section">
+        <header class="hero">
+            <h1>Bắt kịp nhịp đập <span class="highlight">Sneaker</span></h1>
+            <p>Cập nhật xu hướng hàng tuần. Phong cách của bạn, luật chơi của bạn.</p>
+            <button class="cta-btn" onclick="showSection('products')">Khám phá ngay</button>
+        </header>
+
+        <div class="trending-container">
+            <h2>🔥 Xu Hướng Hiện Tại</h2>
+            <div id="trending-list" class="product-grid"></div>
+        </div>
+    </section>
+
+    <section id="products" class="hidden-section">
+        <div class="filter-bar">
+            <select id="filter-brand" onchange="filterProducts()">
+                <option value="all">Tất cả thương hiệu</option>
+                <option value="Nike">Nike</option>
+                <option value="Adidas">Adidas</option>
+                <option value="Puma">Puma</option>
+            </select>
+            <select id="filter-purpose" onchange="filterProducts()">
+                <option value="all">Mục đích</option>
+                <option value="Chạy bộ">Chạy bộ</option>
+                <option value="Lifestyle">Lifestyle</option>
+                <option value="Gym">Gym</option>
+            </select>
+            <select id="filter-price" onchange="filterProducts()">
+                <option value="all">Mức giá</option>
+                <option value="low">Dưới 2 triệu</option>
+                <option value="high">Trên 2 triệu</option>
+            </select>
+        </div>
+        <div id="product-list" class="product-grid"></div>
+    </section>
+
+    <section id="quiz" class="hidden-section">
+        <div class="quiz-container">
+            <h2>👟 Tìm Sneaker Chân Ái</h2>
+            <div id="quiz-content">
+                <p>Trả lời 5 câu hỏi để chúng tôi gợi ý đôi giày phù hợp nhất với bạn.</p>
+                <button class="cta-btn" onclick="startQuiz()">Bắt đầu Quiz</button>
+            </div>
+            <div id="quiz-result" class="hidden"></div>
+        </div>
+    </section>
+
+    <section id="cart" class="hidden-section">
+        <h2>Giỏ hàng của bạn</h2>
+        <div id="cart-items"></div>
+        <div class="cart-summary">
+            <h3>Tổng cộng: <span id="cart-total">0</span> VNĐ</h3>
+            <button class="checkout-btn" onclick="openCheckoutModal()">Thanh toán</button>
+        </div>
+    </section>
+
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCheckoutModal()">&times;</span>
+            <h3>Thông tin giao hàng</h3>
+            <form id="checkout-form">
+                <input type="text" placeholder="Họ và tên" required>
+                <input type="tel" placeholder="Số điện thoại" required>
+                <input type="text" placeholder="Địa chỉ nhận hàng" required>
+                <button type="submit" class="cta-btn">Xác nhận đặt hàng</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="notification" class="notification">Thêm vào giỏ thành công!</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
